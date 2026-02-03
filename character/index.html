@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Char Counter</title>
+</head>
+<body>
+  <h1>Live Character Counter</h1>
+  <textarea id="text" placeholder="Start typing"></textarea>
+  <p id="char-count">0 / 100</p>
+
+  <script>
+    const text = document.getElementById("text");
+    const count = document.getElementById("char-count");
+    const MAX = 100;
+
+    text.addEventListener("input", () => {
+      const len = text.value.length;
+      count.textContent = `${len} / ${MAX}`;
+      count.classList.toggle("exceeded", len > MAX);
+    });
+  </script>
+</body>
+</html>

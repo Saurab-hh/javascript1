@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<head>
+    <title>Throttled Click Counter</title>
+</head>
+<body>
+    <div class="container">
+<h1>Throttle Counter</h1>
+<button id="btn">Click</button>
+<p id="count">0</p>
+    </div>
+    <script>
+        const Counter = () => {
+let count = 0;
+    let isThrottled = false;
+    return {
+     increment() {
+            if (!isThrottled) {
+                count++;
+                isThrottled = true;
+                this.updateUI();
+                setTimeout(() => {
+                    isThrottled = false;
+                }, 1000);
+            }
+        },
+        updateUI() {
+            const countElement = document.getElementById('count');
+            countElement.textContent = count;
+        },
+        getCount() {
+            return count;
+        }
+    };
+};
+const counter = Counter();
+
+
+const buttom = document.getElementById('btn');
+button.addEventListener('click', () => counter.increment());
+
+const button = document.getElementById('btn');
+button.add
+
+    </script>
+
+    

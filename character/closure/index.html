@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>once() Demo</title>
+</head>
+<body>
+
+<button id="btn">Click Me</button>
+<div id="output"></div>
+
+<script>
+
+  const once = (fn) => {
+    let done = false;
+    return (...args) => {
+      if (!done) {
+        done = true;
+        fn(...args);
+      }
+    };
+  };
+
+  function greet() {
+    document.getElementById("output").innerText =
+      "Hello! Function executed once.";
+    console.log("Hello! Function executed once.");
+  }
+
+  const greetOnce = once(greet);
+  document.getElementById
+ ("btn").addEventListener("click", greetOnce);
+</script>
+
+</body>
+</html>
